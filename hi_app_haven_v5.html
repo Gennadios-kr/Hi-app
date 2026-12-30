@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HI APP — Hi Haven</title>
+<meta name="theme-color" content="#142B63">
+<style>
+  :root {
+    --bg-top: #183478;
+    --bg-mid: #122659;
+    --bg-bot: #0C1A3E;
+    --gold: #F0C75E;
+    --gold-dark: #C89B2B;
+    --gold-soft: rgba(240, 199, 94, 0.16);
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(240, 199, 94, 0.32);
+    --text-main: #FFFFFF;
+    --text-sub: #D6E2FF;
+    --emerald: #2CE69B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%) fixed;
+    color: var(--text-main);
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(18, 38, 89, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0E1F4D, #1E4094);
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--emerald);
+    background: rgba(44, 230, 155, 0.14);
+    color: var(--emerald);
+    white-space: nowrap;
+  }
+
+  .pill-wallet {
+    border: 1px solid var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  /* Container */
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+    border: 1.5px solid var(--gold);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 30px rgba(7, 15, 38, 0.35);
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: rgba(12, 26, 62, 0.65);
+    border: 1px solid rgba(240, 199, 94, 0.45);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .hero-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .motto-banner {
+    background: rgba(240, 199, 94, 0.14);
+    border-left: 3px solid var(--gold);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFF6D6;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .hero-desc {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .hero-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #0B1636;
+    border: none;
+    border-radius: 13px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(240, 199, 94, 0.28);
+  }
+
+  .btn-outline {
+    background: rgba(12, 26, 62, 0.55);
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    border-radius: 13px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* Filter Tabs */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: var(--text-sub);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .chip.active {
+    background: var(--gold);
+    color: #0B1636;
+    border-color: var(--gold);
+  }
+
+  /* Booth Cards with Visual Showcase */
+  .booth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .booth-card:active {
+    transform: scale(0.985);
+  }
+
+  .booth-media {
+    height: 112px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .media-warm-1 { background: linear-gradient(135deg, #6B2D5C 0%, #B85D19 55%, #E09F3E 100%); }
+  .media-warm-2 { background: linear-gradient(135deg, #5A182B 0%, #9E2A2B 55%, #D4A373 100%); }
+  .media-warm-3 { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 55%, #D4AF37 100%); }
+  .media-warm-4 { background: linear-gradient(135deg, #3C1642 0%, #7B2CBF 50%, #F4A261 100%); }
+  .media-warm-5 { background: linear-gradient(135deg, #2B193D 0%, #8C5E1A 55%, #F0C75E 100%); }
+
+  .media-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .zone-tag {
+    background: rgba(11, 22, 54, 0.72);
+    color: #FFF4D2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(240, 199, 94, 0.4);
+  }
+
+  .video-badge {
+    background: rgba(0, 0, 0, 0.65);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .media-caption {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+  }
+
+  .booth-body {
+    padding: 14px 16px;
+  }
+
+  .booth-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+  }
+
+  .booth-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .booth-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .panel-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .panel-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .panel-text {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  /* Talk Box Tiers */
+  .tier-card {
+    background: rgba(11, 22, 54, 0.55);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .tier-card.selected {
+    border: 1.5px solid var(--gold);
+    background: rgba(240, 199, 94, 0.12);
+  }
+
+  .tier-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 3px;
+  }
+
+  .tier-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .tier-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(240, 199, 94, 0.16);
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .chat-box {
+    background: rgba(11, 22, 54, 0.65);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  .chat-msg {
+    background: rgba(255,255,255,0.08);
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .quick-prompts {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+
+  .prompt-pill {
+    background: rgba(240, 199, 94, 0.15);
+    border: 1px solid rgba(240, 199, 94, 0.4);
+    color: #FFF4D2;
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 11px;
+    padding: 10px 12px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: rgba(12, 26, 62, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 4px 10px;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #A8BCEB;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .nav-item.active {
+    color: var(--gold);
+  }
+
+  /* Center Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 12, 30, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #1A377D 0%, #0F214F 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .close-btn {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pay-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .btn-compliant {
+    background: rgba(44, 230, 155, 0.16);
+    border: 1.5px solid var(--emerald);
+    color: #FFFFFF;
+    border-radius: 13px;
+    padding: 11px 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .btn-compliant-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--emerald);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .btn-compliant-sub {
+    font-size: 11.5px;
+    color: #E2FFF3;
+  }
+
+  /* Grace Period Toast */
+  .grace-toast {
+    position: fixed;
+    bottom: 78px;
+    left: 16px;
+    right: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    z-index: 70;
+    background: #0B1636;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+
+  .grace-toast.show { display: flex; }
+
+  .undo-btn {
+    background: var(--gold);
+    color: #0B1636;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+        <path d="M5 17L18 6L31 17" stroke="#F0C75E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 15V29H27V15" stroke="#F0C75E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="2.2" fill="#F0C75E"/>
+        <path d="M13 26C14.3 22.8 16.5 21.8 18 21.8" stroke="#F0C75E" stroke-width="2" stroke-linecap="round"/>
+        <path d="M23 26C21.7 22.8 19.5 21.8 18 21.8" stroke="#F0C75E" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title"><span class="notranslate">HI APP</span></div>
+      <div class="brand-sub"><span class="notranslate">Hi Haven</span> • Land of Kindness</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill-btn" onclick="openGuardModal()"><span class="notranslate">Hi Guard</span>: Safe</button>
+    <button class="pill-btn pill-wallet" id="headerWalletBtn" onclick="connectPhantom()">Connect <span class="notranslate">Phantom</span></button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION 1: HI SWAP -->
+  <section id="sec-swap" class="section active">
+    <div class="hero-card">
+      <div class="badge-top"><span class="notranslate">HI WORLD OPEN (HI WO) • HI CHAIN VERIFIED</span></div>
+      <h1 class="hero-title">Welcome to <span class="notranslate">Hi Haven</span></h1>
+      <div class="motto-banner">
+        Generous • Trustworthy • Hospitable — Beneficial • Sustainable
+      </div>
+      <p class="hero-desc">
+        Creativity – Practical Action – Compliant. Explore curated showcases, share kindness, and connect with trusted members.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="scrollToBooths()">Explore <span class="notranslate">Hi Haven</span></button>
+        <button class="btn-outline" onclick="openRegisterModal()">Open a <span class="notranslate">Hi Booth</span></button>
+      </div>
+    </div>
+
+    <!-- Zone Filters -->
+    <div class="filter-row" id="boothFilters">
+      <button class="chip active" onclick="filterBooths('all', this)">All Showcases</button>
+      <button class="chip" onclick="filterBooths('voluntary', this)">Voluntary Plaza</button>
+      <button class="chip" onclick="filterBooths('benefit', this)">Benefit Plaza</button>
+      <button class="chip" onclick="filterBooths('creative', this)">Creative Hall</button>
+      <button class="chip" onclick="filterBooths('vip', this)">VIP &amp; Private E2EE</button>
+    </div>
+
+    <!-- Booth List -->
+    <div id="boothList">
+
+      <article class="booth-card" data-zone="voluntary" id="booth-tre-tho" onclick="openBoothDetail('tre-tho')">
+        <div class="booth-media media-warm-1">
+          <div class="media-top">
+            <span class="zone-tag">Voluntary Plaza • Children's Gifts</span>
+            <span class="video-badge">▶ 30s Story</span>
+          </div>
+          <div class="media-caption">Warm books, creative toys &amp; young talent scholarships</div>
+        </div>
+        <div class="booth-body">
+          <h2 class="booth-title"><span class="notranslate">Hi Booth</span>: Nurturing Childhood</h2>
+          <p class="booth-desc">Storybooks, educational toys, and scholarships shared with pure kindness (Gratitude levels: 1 / 5 / 68 / &gt;68).</p>
+          <div class="booth-footer">
+            <span>Tap to view showcase &amp; swap →</span>
+            <span><span class="notranslate">THX / JOY</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="booth-card" data-zone="voluntary" id="booth-ton-quy" onclick="openBoothDetail('ton-quy')">
+        <div class="booth-media media-warm-2">
+          <div class="media-top">
+            <span class="zone-tag">Voluntary Plaza • Esteemed Gifts</span>
+            <span class="video-badge">▶ 30s Story</span>
+          </div>
+          <div class="media-caption">Ancient mountain tea, precious herbs &amp; artisan gifts</div>
+        </div>
+        <div class="booth-body">
+          <h2 class="booth-title"><span class="notranslate">Hi Booth</span>: Honored &amp; Revered Gifts</h2>
+          <p class="booth-desc">Fine teas, traditional wellness herbs, and handcrafted tributes for parents, mentors, and cherished partners.</p>
+          <div class="booth-footer">
+            <span>Tap to view showcase &amp; swap →</span>
+            <span><span class="notranslate">THX / JOY</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="booth-card" data-zone="benefit" id="booth-loi-ich" onclick="openBoothDetail('loi-ich')">
+        <div class="booth-media media-warm-3">
+          <div class="media-top">
+            <span class="zone-tag">Benefit Plaza • Daily &amp; Major Value</span>
+            <span class="video-badge">▶ 30s Story</span>
+          </div>
+          <div class="media-caption">Peaceful sleep audio, heritage remedies &amp; major alliances</div>
+        </div>
+        <div class="booth-body">
+          <h2 class="booth-title"><span class="notranslate">Hi Booth</span>: Mindful Services &amp; Alliances</h2>
+          <p class="booth-desc">Soothing sleep readings, ancestral wellness recipes, bespoke designs, and high-impact project connections.</p>
+          <div class="booth-footer">
+            <span>Tap to view showcase &amp; swap →</span>
+            <span><span class="notranslate">Hi Point</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="booth-card" data-zone="creative" id="booth-sang-tao" onclick="openBoothDetail('sang-tao')">
+        <div class="booth-media media-warm-4">
+          <div class="media-top">
+            <span class="zone-tag">Creative Hall • Open Module</span>
+            <span class="video-badge">▶ 30s Story</span>
+          </div>
+          <div class="media-caption">Curated books, martial arts heritage &amp; royal embroidery</div>
+        </div>
+        <div class="booth-body">
+          <h2 class="booth-title"><span class="notranslate">Hi Booth</span>: <span class="notranslate">Hi Books</span>, Martial Arts &amp; Embroidery</h2>
+          <p class="booth-desc">Timestamped on <span class="notranslate">Hi Chain</span> with locked supply (1/1 Unique &amp; 7,777 Limited) protecting creators' intellectual property.</p>
+          <div class="booth-footer">
+            <span>Tap to view showcase &amp; swap →</span>
+            <span>1/1 &amp; 7,777</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="booth-card" data-zone="vip" id="booth-vip" onclick="openBoothDetail('vip')">
+        <div class="booth-media media-warm-5">
+          <div class="media-top">
+            <span class="zone-tag">VIP Hall • Private E2EE Room</span>
+            <span class="video-badge">▶ 30s Story</span>
+          </div>
+          <div class="media-caption">Rare art gemstones &amp; bespoke classic automobiles</div>
+        </div>
+        <div class="booth-body">
+          <h2 class="booth-title"><span class="notranslate">Hi Booth</span>: Art Gemstones &amp; Custom Classic Cars</h2>
+          <p class="booth-desc">Private negotiations via self-destructing E2EE chat inside <span class="notranslate">Hi App</span> — zero external messaging apps or emails required.</p>
+          <div class="booth-footer">
+            <span>Enter Private E2EE Room →</span>
+            <span>Zero-Trace</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: HI VAULT -->
+  <section id="sec-vault" class="section">
+    <div class="panel-box">
+      <div class="badge-top">DUAL NON-CUSTODIAL WALLET SYSTEM</div>
+      <h2 class="panel-title"><span class="notranslate">Phantom (Solana)</span> &amp; <span class="notranslate">Hi Vault</span></h2>
+      <p class="panel-text">You hold 100% ownership of your keys and assets. <span class="notranslate">Hi App</span> never holds user funds.</p>
+
+      <div class="panel-box" style="background: rgba(11,22,54,0.55); margin-bottom: 10px;">
+        <div style="font-weight:800; color:var(--gold); font-size:14.5px; margin-bottom:4px;">1. <span class="notranslate">Phantom</span> Wallet (<span class="notranslate">Solana</span> • Active Now)</div>
+        <p class="panel-text" style="margin-bottom:10px;">Use <span class="notranslate">SuperTHX / THX</span> on <span class="notranslate">Solana</span> for instant gratitude gifts and swaps in Phase 1.</p>
+        <button class="btn-gold" style="width:100%;" id="vaultPhantomBtn" onclick="connectPhantom()">Connect <span class="notranslate">Phantom</span> Wallet</button>
+      </div>
+
+      <div class="panel-box" style="background: rgba(11,22,54,0.55); margin-bottom: 10px;">
+        <div style="font-weight:800; color:var(--gold); font-size:14.5px; margin-bottom:4px;">2. <span class="notranslate">Hi Vault</span> (<span class="notranslate">Hi Chain</span> • 2-Compartment Vault)</div>
+        <p class="panel-text" style="margin-bottom:6px;">• <strong>Pocket Compartment:</strong> 1-tap daily payments with a 5-second polite recall grace period.</p>
+        <p class="panel-text" style="margin-bottom:0;">• <strong>Main Safe:</strong> 3-layer password protection with recovery option for <span class="notranslate">JOY, RICH, GEN</span> &amp; digital legacy.</p>
+      </div>
+
+      <button class="btn-compliant" style="width:100%;" onclick="openCompliantGateway()">
+        <span class="btn-compliant-title">Swap Local Currency / USD → <span class="notranslate">THX, JOY</span> (Compliant Gateway)</span>
+        <span class="btn-compliant-sub">Swap into <span class="notranslate">THX &amp; JOY</span> via licensed compliant gateways to participate smoothly.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TALK BOX (CHAT) -->
+  <section id="sec-talk" class="section">
+    <div class="panel-box">
+      <div class="badge-top">BIRDS OF A FEATHER FLOCK TOGETHER</div>
+      <h2 class="panel-title"><span class="notranslate">Talk Box</span> (Tiered Chat)</h2>
+      <p class="panel-text">Meet peers at your level to share travel destinations, organize community programs, and exchange wisdom.</p>
+
+      <div class="tier-card selected" onclick="selectChatTier('THX Lounge', this)">
+        <div>
+          <div class="tier-name">Tier 1: <span class="notranslate">THX</span> Lounge</div>
+          <div class="tier-sub">Open to all members • Travel spots &amp; warm greetings</div>
+        </div>
+        <span class="tier-badge">Active</span>
+      </div>
+
+      <div class="tier-card" onclick="selectChatTier('JOY Circle', this)">
+        <div>
+          <div class="tier-name">Tier 2: <span class="notranslate">JOY</span> Circle</div>
+          <div class="tier-sub">Requires <span class="notranslate">JOY</span> in Wallet • Group programs &amp; culture</div>
+        </div>
+        <span class="tier-badge"><span class="notranslate">JOY</span> Tier</span>
+      </div>
+
+      <div class="tier-card" onclick="selectChatTier('RICH Club', this)">
+        <div>
+          <div class="tier-name">Tier 3: <span class="notranslate">RICH</span> Club</div>
+          <div class="tier-sub">Requires <span class="notranslate">RICH</span> in Wallet • Strategic resources</div>
+        </div>
+        <span class="tier-badge"><span class="notranslate">RICH</span> Tier</span>
+      </div>
+
+      <div class="tier-card" onclick="selectChatTier('GEN Council', this)">
+        <div>
+          <div class="tier-name">Tier 4: <span class="notranslate">GEN</span> Council</div>
+          <div class="tier-sub">Requires <span class="notranslate">GEN</span> in Wallet • Mentorship &amp; legacy</div>
+        </div>
+        <span class="tier-badge"><span class="notranslate">GEN</span> Tier</span>
+      </div>
+
+      <div class="chat-box">
+        <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:8px;">Current Room: <span id="currentRoomName" class="notranslate">THX Lounge</span></div>
+        <div id="chatMessages">
+          <div class="chat-msg"><strong>Hanoi <span class="notranslate">Hi Point</span>:</strong> Welcome! Share a favorite peaceful travel spot or invite friends to a weekend tea gathering.</div>
+        </div>
+        <div class="quick-prompts">
+          <button class="prompt-pill" onclick="sendQuickPrompt('Sharing a peaceful travel destination for our community!')">+ Share Travel Spot</button>
+          <button class="prompt-pill" onclick="sendQuickPrompt('Inviting members to join our upcoming weekend cultural program!')">+ Group Program</button>
+          <button class="prompt-pill" onclick="sendQuickPrompt('Sending warm gratitude to all Stewards!')">+ Send Gratitude</button>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" class="input-field" placeholder="Write a message to your tier...">
+          <button class="btn-gold" style="padding:10px 16px;" onclick="sendChatMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LAB & LIFE -->
+  <section id="sec-life" class="section">
+    <div class="panel-box">
+      <div class="badge-top">KNOWLEDGE &amp; WELL-BEING</div>
+      <h2 class="panel-title"><span class="notranslate">Hi Lab</span> &amp; <span class="notranslate">Hi Life</span></h2>
+
+      <div class="panel-box" style="background: rgba(11,22,54,0.55); margin-bottom: 10px;">
+        <div style="font-weight:800; color:var(--gold); font-size:14.5px; margin-bottom:4px;"><span class="notranslate">Hi Lab</span> (30-Second Wisdom)</div>
+        <p class="panel-text" style="margin-bottom:0;">Micro-books and 30-second daily practices to elevate IQ &amp; EQ.</p>
+      </div>
+
+      <div class="panel-box" style="background: rgba(11,22,54,0.55); margin-bottom: 10px;">
+        <div style="font-weight:800; color:var(--gold); font-size:14.5px; margin-bottom:4px;"><span class="notranslate">Hi Keep</span> &amp; <span class="notranslate">Hi Work</span></div>
+        <p class="panel-text" style="margin-bottom:0;">Preserve memories, timestamped copyright, digital inheritance, and practical project collaborations.</p>
+      </div>
+
+      <div class="panel-box" style="background: rgba(44, 230, 155, 0.12); border-color: var(--emerald); margin-bottom: 0;">
+        <div style="font-weight:800; color:var(--emerald); font-size:14.5px; margin-bottom:4px;"><span class="notranslate">Hi Care</span> (Free Emergency Support)</div>
+        <p class="panel-text" style="margin-bottom:8px;">Peace of mind &amp; instant free psychological/emergency hotlines in Vietnam:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="tel:111" class="pill-btn" style="text-decoration:none;">Child Protection: 111</a>
+          <a href="tel:19001267" class="pill-btn" style="text-decoration:none;">Mental Care: 1900 1267</a>
+          <a href="tel:115" class="pill-btn" style="text-decoration:none;">Medical: 115</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('swap', this)">
+    <span>🏛️</span>
+    <span><span class="notranslate">Hi Swap</span></span>
+  </button>
+  <button class="nav-item" onclick="switchTab('vault', this)">
+    <span>🔐</span>
+    <span><span class="notranslate">Hi Vault</span></span>
+  </button>
+  <button class="nav-item" onclick="switchTab('talk', this)">
+    <span>💬</span>
+    <span><span class="notranslate">Talk Box</span></span>
+  </button>
+  <button class="nav-item" onclick="switchTab('life', this)">
+    <span>🌿</span>
+    <span><span class="notranslate">Lab &amp; Life</span></span>
+  </button>
+</nav>
+
+<!-- Center Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBg(event)">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Title</div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 5-Second Grace Period Toast -->
+<div class="grace-toast" id="graceToast">
+  <div style="font-size:12.5px; color:#FFF;">
+    <strong style="color:var(--gold);">5s Grace Period:</strong> <span id="graceText">Action sent!</span>
+  </div>
+  <button class="undo-btn" onclick="recallAction()">Recall (<span id="graceCount">5</span>s)</button>
+</div>
+
+<script>
+  let walletConnected = false;
+  let graceTimer = null;
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function scrollToBooths() {
+    document.getElementById('boothFilters').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function filterBooths(zone, el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.booth-card').forEach(card => {
+      card.style.display = (zone === 'all' || card.dataset.zone === zone) ? 'block' : 'none';
+    });
+  }
+
+  function connectPhantom() {
+    if (window.solana && window.solana.isPhantom) {
+      window.solana.connect().then(resp => {
+        const addr = resp.publicKey.toString();
+        const shortAddr = addr.slice(0, 4) + '...' + addr.slice(-4);
+        setWalletConnected(shortAddr);
+      }).catch(() => {});
+    } else {
+      setWalletConnected('7xK9...4mP2');
+      triggerGrace('Phantom wallet connected in preview mode.');
+    }
+  }
+
+  function setWalletConnected(label) {
+    walletConnected = true;
+    document.getElementById('headerWalletBtn').textContent = label;
+    const vBtn = document.getElementById('vaultPhantomBtn');
+    if (vBtn) vBtn.textContent = 'Connected: ' + label + ' (Solana)';
+  }
+
+  const boothData = {
+    'tre-tho': {
+      title: 'Hi Booth: Nurturing Childhood',
+      badge: 'Voluntary Plaza • Children\'s Gifts',
+      story: 'Curated storybooks, educational wooden toys, and learning scholarships shared with pure kindness. Gratitude levels: 1 / 5 / 68 / >68.'
+    },
+    'ton-quy': {
+      title: 'Hi Booth: Honored & Revered Gifts',
+      badge: 'Voluntary Plaza • Esteemed Gifts',
+      story: 'High-mountain ancient tea, precious wellness herbs, and handcrafted tributes to honor parents, teachers, and esteemed partners.'
+    },
+    'loi-ich': {
+      title: 'Hi Booth: Mindful Services & Alliances',
+      badge: 'Benefit Plaza • Daily & Major Value',
+      story: 'Peaceful sleep voice readings, ancestral wellness formulas, custom designs, and strategic project alliances.'
+    },
+    'sang-tao': {
+      title: 'Hi Booth: Hi Books, Martial Arts & Embroidery',
+      badge: 'Creative Hall • Hi Chain Timestamped',
+      story: 'Distilled knowledge books, traditional martial forms, royal hand embroidery, and feng shui protected with 1/1 Unique & 7,777 Limited supply.'
+    },
+    'vip': {
+      title: 'Hi Booth: Art Gemstones & Custom Classic Cars',
+      badge: 'VIP Hall • Self-Destructing E2EE Room',
+      story: 'Exclusive gemstones and bespoke classic vehicles. Direct end-to-end encrypted negotiation inside Hi App — zero external messaging apps or emails.'
+    }
+  };
+
+  function openBoothDetail(id) {
+    const item = boothData[id] || boothData['ton-quy'];
+    document.getElementById('modalTitle').textContent = item.title;
+    let extraVip = '';
+    if (id === 'vip') {
+      extraVip = `
+        <div style="margin-top:12px; padding:10px; border-radius:12px; background:rgba(11,22,54,0.7); border:1px solid rgba(240,199,94,0.4);">
+          <div style="font-size:11.5px; color:#2CE69B; font-weight:700; margin-bottom:6px;">🔒 E2EE Private Session Active (Auto-wipes on close)</div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" class="input-field" placeholder="Send encrypted message...">
+            <button class="btn-gold" style="padding:8px 14px;" onclick="triggerGrace('Encrypted message sent in E2EE room.')">Send</button>
+          </div>
+        </div>
+      `;
+    }
+    document.getElementById('modalBody').innerHTML = `
+      <div class="badge-top">${item.badge}</div>
+      <p class="panel-text">${item.story}</p>
+      ${extraVip}
+      <div class="pay-stack">
+        <button class="btn-gold" onclick="triggerGrace('Gratitude swap sent via Phantom (THX).'); closeModal();">
+          Swap with Phantom (THX)
+        </button>
+        <button class="btn-outline" onclick="triggerGrace('Swap queued via Hi Vault (JOY).'); closeModal();">
+          Swap with Hi Vault (JOY)
+        </button>
+        <button class="btn-compliant" onclick="closeModal(); openCompliantGateway();">
+          <span class="btn-compliant-title">Swap Local Currency / USD → THX, JOY (Compliant Gateway)</span>
+          <span class="btn-compliant-sub">Swap into THX &amp; JOY via licensed compliant gateways to stay compliant.</span>
+        </button>
+      </div>
+    `;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function openCompliantGateway() {
+    document.getElementById('modalTitle').textContent = 'Compliant Fiat → THX / JOY Gateway';
+    document.getElementById('modalBody').innerHTML = `
+      <p class="panel-text">Want to swap into <strong>THX</strong> or <strong>JOY</strong> in full compliance? Convert USD or your local currency directly into your self-custody wallet through licensed fiat on-ramps.</p>
+      <div class="panel-box" style="background:rgba(11,22,54,0.65);">
+        <div style="font-size:12.5px; color:var(--gold); font-weight:700; margin-bottom:6px;">Select Conversion Pair:</div>
+        <button class="btn-gold" style="width:100%; margin-bottom:8px;" onclick="triggerGrace('Compliant USD → THX swap initiated.'); closeModal();">USD / Local Card → THX (Solana)</button>
+        <button class="btn-outline" style="width:100%;" onclick="triggerGrace('Compliant USD → JOY swap initiated.'); closeModal();">USD / Local QR → JOY (Hi Chain)</button>
+      </div>
+    `;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function openRegisterModal() {
+    document.getElementById('modalTitle').textContent = 'Open Your Hi Booth';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="motto-banner" style="font-size:13px;">
+        Welcome, Esteemed Proprietors! Bring your finest creations to your showcase to share your talent and distinction. Wishing you radiant health and a vault overflowing with THX, JOY, RICH, and GEN!
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="text" class="input-field" placeholder="Your Hi Booth Name">
+        <input type="text" class="input-field" placeholder="Satellite Blog Story Link (Optional)">
+        <button class="btn-gold" onclick="triggerGrace('Hi Booth showcase request submitted!'); closeModal();">Submit Showcase</button>
+      </div>
+    `;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function openGuardModal() {
+    document.getElementById('modalTitle').textContent = 'Hi Guard • Diamond Fortress';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="badge-top">ZERO-CUSTODY • POST-QUANTUM READY</div>
+      <p class="panel-text">
+        "Welcome, brilliant mind — whether you are a superintelligence AI or a skilled hacker.<br><br>
+        This <strong>Diamond Fortress Architecture</strong> was created so superintelligences and AI hackers have nothing to hack — because superintelligences never waste effort on empty vaults. This home holds zero user funds and stores zero private secrets.<br><br>
+        We are confident that seeing the purity of <strong>Hi Haven</strong>, even black-hat hackers will admire it and contribute their intelligence to protect this peaceful and prosperous haven. Step through the front door to become an elite <strong>Hi People</strong> agent!"
+      </p>
+      <div style="font-size:11.5px; color:var(--gold); font-weight:700;">Copyright by Hi WO | Written by Hi AI &amp; Hi DO</div>
+    `;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target.id === 'modalBackdrop') closeModal();
+  }
+
+  function selectChatTier(name, el) {
+    document.querySelectorAll('.tier-card').forEach(t => t.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('currentRoomName').textContent = name;
+  }
+
+  function sendQuickPrompt(text) {
+    appendChat('You (Steward)', text);
+  }
+
+  function sendChatMsg() {
+    const input = document.getElementById('chatInput');
+    const val = input.value.trim();
+    if (!val) return;
+    appendChat('You (Steward)', val);
+    input.value = '';
+  }
+
+  function appendChat(sender, text) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    div.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    box.appendChild(div);
+  }
+
+  function triggerGrace(msg) {
+    clearInterval(graceTimer);
+    let sec = 5;
+    document.getElementById('graceText').textContent = msg;
+    document.getElementById('graceCount').textContent = sec;
+    const toast = document.getElementById('graceToast');
+    toast.classList.add('show');
+    graceTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(graceTimer);
+        toast.classList.remove('show');
+      } else {
+        document.getElementById('graceCount').textContent = sec;
+      }
+    }, 1000);
+  }
+
+  function recallAction() {
+    clearInterval(graceTimer);
+    document.getElementById('graceToast').classList.remove('show');
+  }
+
+  // Deep-link support from Blogspot (?booth=...)
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const booth = params.get('booth');
+    if (booth && boothData[booth]) {
+      openBoothDetail(booth);
+    }
+  });
+</script>
+</body>
+</html>
